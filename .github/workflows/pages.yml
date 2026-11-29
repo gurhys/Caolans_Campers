@@ -39,6 +39,9 @@ jobs:
           # Only remove the <li> link itself — the dropdown script also
           # mentions nav__portal-li and must stay
           sed -i '/<li class="nav__portal-li">/d' _site/*.html
+          # Cache-bust the shared stylesheet so browsers fetch the new
+          # version after every deploy
+          sed -i "s|href=\"home.css\"|href=\"home.css?v=${GITHUB_SHA::7}\"|g" _site/*.html
           # Serve the home page at the site root
           cp _site/home.html _site/index.html
           touch _site/.nojekyll

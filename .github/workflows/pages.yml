@@ -3,6 +3,8 @@ name: Deploy static site to GitHub Pages
 # Publishes the HTML prototypes in designs/ as a static site.
 # The client portal is kept local only: client.html is not published
 # and the "Client Portal" nav links are stripped from the published copy.
+# The quote page is hidden from the main site (quote links go to
+# contact.html) and published separately at /preview/quote.html.
 
 on:
   push:
@@ -44,6 +46,18 @@ jobs:
           sed -i "s|href=\"home.css\"|href=\"home.css?v=${GITHUB_SHA::7}\"|g" _site/*.html
           # Serve the home page at the site root
           cp _site/home.html _site/index.html
+
+          # Quote page preview — a full copy of the site WITH the quote
+          # page, at /preview/ (unlinked, not indexed by search engines)
+          mkdir _preview
+          cp -r _site/. _preview/
+          sed -i 's|<head>|<head>\n  <meta name="robots" content="noindex, nofollow" />|' _preview/*.html
+          mv _preview _site/preview
+
+          # Main site: hide the quote page, send quote links to contact
+          rm -f _site/quote.html
+          sed -i 's|href="quote.html"|href="contact.html"|g' _site/*.html
+
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

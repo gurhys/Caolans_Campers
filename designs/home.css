@@ -132,6 +132,7 @@ h1, h2, h3 {
   }
   [class*="__divider"] img {
     display: inline-block;
+    max-width: min(240px, 75%);
   }
 }
 

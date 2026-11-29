@@ -117,6 +117,24 @@ h1, h2, h3 {
   filter: invert(78%) sepia(48%) saturate(540%) hue-rotate(138deg) brightness(94%) contrast(92%);
 }
 
+/* Dividers never overflow their container — shrink to fit */
+[class*="__divider"] img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Phone: centre every divider */
+@media (max-width: 672px) {
+  [class*="__divider"] {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  [class*="__divider"] img {
+    display: inline-block;
+  }
+}
+
 .section-header__divider {
   text-align: center;
   margin-bottom: 3rem;

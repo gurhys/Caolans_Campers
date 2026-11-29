@@ -283,9 +283,18 @@ h1, h2, h3 {
   .nav__links--left { display: none !important; }
   .nav__portal-li  { display: none !important; }
   .nav__menu-wrap  { display: list-item; }
+  /* Left links are hidden, so pin brand to the centre column
+     and push the remaining buttons to the right edge */
+  .nav__brand        { grid-column: 2; padding: 0 1.5rem; }
+  .nav__links--right { grid-column: 3; justify-content: flex-end; gap: 1rem; }
+  .nav__cta          { white-space: nowrap; }
 }
 @media (max-width: 672px) {
   .nav__cta-li { display: none !important; }
+  /* Only the hamburger remains on the right — equal side columns
+     keep the brand exactly centred */
+  .nav__inner { grid-template-columns: 36px 1fr 36px; column-gap: 0.5rem; }
+  .nav__brand { padding: 0; justify-self: center; }
 }
 .nav__dropdown-cta {
   background: rgba(128, 168, 116, 0.18) !important;

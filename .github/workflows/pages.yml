@@ -36,7 +36,9 @@ jobs:
           cp -r designs/. _site/
           # Keep the client portal local only
           rm -f _site/client.html
-          sed -i '/nav__portal-li/d' _site/*.html
+          # Only remove the <li> link itself — the dropdown script also
+          # mentions nav__portal-li and must stay
+          sed -i '/<li class="nav__portal-li">/d' _site/*.html
           # Serve the home page at the site root
           cp _site/home.html _site/index.html
           touch _site/.nojekyll

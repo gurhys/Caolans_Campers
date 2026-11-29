@@ -1,0 +1,49 @@
+name: Deploy static site to GitHub Pages
+
+# Publishes the HTML prototypes in designs/ as a static site.
+# The client portal is kept local only: client.html is not published
+# and the "Client Portal" nav links are stripped from the published copy.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "designs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build site from designs/
+        run: |
+          mkdir _site
+          cp -r designs/. _site/
+          # Keep the client portal local only
+          rm -f _site/client.html
+          sed -i '/nav__portal-li/d' _site/*.html
+          # Serve the home page at the site root
+          cp _site/home.html _site/index.html
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
